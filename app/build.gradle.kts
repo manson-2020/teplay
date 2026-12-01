@@ -26,6 +26,15 @@ val localHttpsCa = providers.environmentVariable("TEPLAY_HTTPS_CA_PEM")
     .orNull?.let { rootProject.file(it).canonicalFile }
     ?: rootProject.file(".local/https-ca/emudhra-ca.pem").takeIf { it.exists() }?.canonicalFile
 
+// Signing is opt-in: all four variables must be non-blank. CI exports them even when the
+// repository secrets are missing, and an empty keystore path must not enable signing.
+val hasSigningEnvironment = listOf(
+    "ANDROID_KEYSTORE_PATH",
+    "ANDROID_KEYSTORE_PASSWORD",
+    "ANDROID_KEY_ALIAS",
+    "ANDROID_KEY_PASSWORD",
+).all { !providers.environmentVariable(it).orNull.isNullOrBlank() }
+
 @DisableCachingByDefault(because = "Contains locally provisioned CA private key material")
 abstract class BundleHttpsCa : DefaultTask() {
     @get:InputFile @get:Optional @get:PathSensitive(PathSensitivity.NONE)
@@ -95,13 +104,16 @@ android {
 
     signingConfigs {
         create("release") {
+            // Empty strings are not valid paths; fall back to a placeholder that only fails
+            // if signing is actually requested (release builds without the env stay readable).
             storeFile = file(
-                providers.environmentVariable("ANDROID_KEYSTORE_PATH")
-                    .getOrElse("missing-release-keystore.jks"),
+                providers.environmentVariable("ANDROID_KEYSTORE_PATH").orNull
+                    ?.takeIf { it.isNotBlank() }
+                    ?: "missing-release-keystore.jks",
             )
-            storePassword = providers.environmentVariable("ANDROID_KEYSTORE_PASSWORD").getOrElse("")
-            keyAlias = providers.environmentVariable("ANDROID_KEY_ALIAS").getOrElse("")
-            keyPassword = providers.environmentVariable("ANDROID_KEY_PASSWORD").getOrElse("")
+            storePassword = providers.environmentVariable("ANDROID_KEYSTORE_PASSWORD").orNull.orEmpty()
+            keyAlias = providers.environmentVariable("ANDROID_KEY_ALIAS").orNull.orEmpty()
+            keyPassword = providers.environmentVariable("ANDROID_KEY_PASSWORD").orNull.orEmpty()
         }
     }
 
@@ -109,7 +121,9 @@ android {
         debug {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
-            if (providers.environmentVariable("ANDROID_KEYSTORE_PATH").isPresent) {
+            // CI exports these four even when the secrets are unset, which leaves them as empty
+            // strings; an empty value still counts as "present", so check for non-blank instead.
+            if (hasSigningEnvironment) {
                 signingConfig = signingConfigs.getByName("release")
             }
         }
