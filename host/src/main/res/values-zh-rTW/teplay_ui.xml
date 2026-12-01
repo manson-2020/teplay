@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="teplay_tagline">iPhone 透過這台 Android 手機轉送，在特斯拉車機瀏覽器裡使用 CarPlay</string>
+    <string name="teplay_tab_carplay">CarPlay</string>
+    <string name="teplay_tab_settings">設定</string>
+
+    <string name="teplay_status_streaming">CarPlay 已連線</string>
+    <string name="teplay_status_connecting">正在連線 iPhone…</string>
+    <string name="teplay_status_auth">需要匯入認證資源</string>
+    <string name="teplay_status_ready">服務已就緒</string>
+    <string name="teplay_status_starting">正在啟動服務…</string>
+
+    <string name="teplay_hint_streaming_viewer">iPhone 已連線 · 車機瀏覽器已接入</string>
+    <string name="teplay_hint_streaming">iPhone 已連線 · 等待車機瀏覽器開啟位址</string>
+    <string name="teplay_hint_connecting">請在 iPhone 上確認 CarPlay 連線</string>
+    <string name="teplay_hint_auth">匯入 identity.pk8 與 certificate.p7b 後即可連線</string>
+    <string name="teplay_hint_ready">在車機瀏覽器開啟上方位址即可開始</string>
+    <string name="teplay_hint_starting">正在啟動區域網路服務…</string>
+
+    <string name="teplay_card_browser">車機瀏覽器</string>
+    <string name="teplay_card_browser_hint">在特斯拉車機瀏覽器開啟這個位址，不需安裝 App、配對碼或掃碼。</string>
+    <string name="teplay_open_here">在本機瀏覽器開啟</string>
+    <string name="teplay_other_addresses">其他位址</string>
+    <string name="teplay_copy_address">複製位址</string>
+    <string name="teplay_address_copied">位址已複製</string>
+
+    <string name="teplay_card_connection">iPhone</string>
+    <string name="teplay_phone_paired">已配對 iPhone · %1$s</string>
+    <string name="teplay_phone_none">尚未選擇 iPhone</string>
+    <string name="teplay_connect_wireless">無線連線</string>
+    <string name="teplay_connect_usb">USB 連線</string>
+    <string name="teplay_disconnect">中斷 iPhone</string>
+    <string name="teplay_choose_phone">選擇 iPhone</string>
+    <string name="teplay_wireless_hint">先透過藍牙把 iPhone 與這台 Android 裝置配對一次，之後 CarPlay 會自動無線啟動。</string>
+    <string name="teplay_usb_hint">使用資料線連線，然後在 iPhone 上確認 CarPlay。</string>
+    <string name="teplay_card_phone_display">本機顯示</string>
+    <string name="teplay_show_on_phone">在本機顯示 CarPlay</string>
+    <string name="teplay_phone_display_hint">在車機瀏覽器顯示的同時，把同一路 CarPlay 畫面鏡像到這台手機，便於除錯。</string>
+    <string name="teplay_hotspot_missing">車機熱點未開啟。請開啟熱點，讓車機能存取這台手機。</string>
+    <string name="teplay_open_hotspot">開啟熱點設定</string>
+    <string name="teplay_import_authentication">匯入認證資源</string>
+    <string name="teplay_stop_service">停止服務</string>
+    <string name="teplay_audio_note">聲音與麥克風預設由這台 Android 手機處理，可在設定中改為瀏覽器接管。</string>
+</resources>

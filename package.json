@@ -1,0 +1,25 @@
+{
+  "name": "teplay",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "teplay: relay CarPlay from an iPhone through an Android host to the Tesla head-unit browser",
+  "license": "GPL-3.0-only",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node scripts/preview.mjs",
+    "demo": "node scripts/preview.mjs --demo",
+    "test": "node --test test/*.test.js",
+    "test:browser:media": "node scripts/test-media-presentation.mjs",
+    "test:browser:webgl": "node scripts/test-media-presentation.mjs --webgl-only",
+    "check": "node --check host/src/main/assets/web/app.js",
+    "android:build": "./gradlew :app:assembleDebug",
+    "android:test": "./gradlew :host:testDebugUnitTest :engine:testDebugUnitTest"
+  },
+  "devDependencies": {
+    "ws": "^8.18.0",
+    "ffmpeg-static": "^5.2.0"
+  }
+}

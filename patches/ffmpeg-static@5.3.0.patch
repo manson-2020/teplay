@@ -1,0 +1,14 @@
+diff --git a/install.js b/install.js
+index 1d39b153d8fa7c7831558d65b1647fcc3c115b7a..bc3da686e3a34191b7a6257ce7bf6b7f98bd502a 100644
+--- a/install.js
++++ b/install.js
+@@ -168,7 +168,8 @@ const arch = process.env.npm_config_arch || os.arch()
+ const platform = process.env.npm_config_platform || os.platform()
+ const downloadsUrl = (
+   process.env[BINARIES_URL_ENV_VAR] ||
+-  'https://github.com/eugeneware/ffmpeg-static/releases/download'
++  process.env.npm_config_ffmpeg_binaries_url ||
++  'https://registry.npmmirror.com/-/binary/ffmpeg-static'
+ )
+ const baseUrl = `${downloadsUrl}/${release}`
+ const downloadUrl = `${baseUrl}/${executableBaseName}-${platform}-${arch}.gz`

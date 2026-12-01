@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="teplay_tagline">CarPlay in your Tesla browser, relayed by this Android phone</string>
+    <string name="teplay_tab_carplay">CarPlay</string>
+    <string name="teplay_tab_settings">Settings</string>
+
+    <string name="teplay_status_streaming">CarPlay connected</string>
+    <string name="teplay_status_connecting">Connecting to iPhone…</string>
+    <string name="teplay_status_auth">Authentication resources required</string>
+    <string name="teplay_status_ready">Service ready</string>
+    <string name="teplay_status_starting">Starting service…</string>
+
+    <string name="teplay_hint_streaming_viewer">iPhone connected · car browser attached</string>
+    <string name="teplay_hint_streaming">iPhone connected · open the address in the car browser</string>
+    <string name="teplay_hint_connecting">Confirm CarPlay on the iPhone</string>
+    <string name="teplay_hint_auth">Import identity.pk8 and certificate.p7b to connect</string>
+    <string name="teplay_hint_ready">Open the address in the car browser to begin</string>
+    <string name="teplay_hint_starting">Starting the local network service…</string>
+
+    <string name="teplay_card_browser">Car head-unit browser</string>
+    <string name="teplay_card_browser_hint">Open this address in the Tesla browser. No extra app, pairing code or QR scan is needed.</string>
+    <string name="teplay_open_here">Try in this device\'s browser</string>
+    <string name="teplay_other_addresses">Other addresses</string>
+    <string name="teplay_copy_address">Copy address</string>
+    <string name="teplay_address_copied">Address copied</string>
+
+    <string name="teplay_card_connection">iPhone</string>
+    <string name="teplay_phone_paired">Paired iPhone · %1$s</string>
+    <string name="teplay_phone_none">No iPhone selected yet</string>
+    <string name="teplay_connect_wireless">Connect wirelessly</string>
+    <string name="teplay_connect_usb">Connect over USB</string>
+    <string name="teplay_disconnect">Disconnect iPhone</string>
+    <string name="teplay_choose_phone">Choose iPhone</string>
+    <string name="teplay_wireless_hint">Pair the iPhone with this Android device over Bluetooth once; CarPlay then starts wirelessly.</string>
+    <string name="teplay_usb_hint">Use a data cable, then confirm CarPlay on the iPhone.</string>
+    <string name="teplay_card_phone_display">On-phone display</string>
+    <string name="teplay_show_on_phone">Show CarPlay on this phone</string>
+    <string name="teplay_phone_display_hint">Mirror the same CarPlay session here for testing while the car browser also shows it.</string>
+    <string name="teplay_hotspot_missing">The car hotspot is off. Turn it on so the head unit can reach this phone.</string>
+    <string name="teplay_open_hotspot">Open hotspot settings</string>
+    <string name="teplay_import_authentication">Import authentication resources</string>
+    <string name="teplay_stop_service">Stop service</string>
+    <string name="teplay_audio_note">Audio and microphone use this Android phone by default; settings can route them to the browser.</string>
+</resources>

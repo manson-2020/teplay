@@ -1,0 +1,18 @@
+# Project-local Git mirror rules, loaded by gradlew via GIT_CONFIG_GLOBAL.
+# Only repositories whose pinned commits were verified are rewritten.
+# The user's own global config is included so ordinary git behaviour is preserved.
+[include]
+    path = ~/.gitconfig
+    path = ~/.config/git/config
+
+[url "https://gitee.com/mirrors/mbedtls.git"]
+    insteadOf = https://github.com/Mbed-TLS/mbedtls.git
+
+[url "https://gitee.com/umu618/libdatachannel.git"]
+    insteadOf = https://github.com/paullouisageneau/libdatachannel.git
+
+[url "https://gitee.com/mirrors/nlohmann-json.git"]
+    insteadOf = https://github.com/nlohmann/json.git
+
+[url "https://gitee.com/mirrors/libsrtp.git"]
+    insteadOf = https://github.com/cisco/libsrtp.git
