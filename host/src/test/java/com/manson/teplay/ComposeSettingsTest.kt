@@ -15,10 +15,12 @@ import org.junit.Rule
 open class ComposeSettingsTest {
     @get:Rule val compose = createEmptyComposeRule()
 
+    /** Clicks through the semantics OnClick action: a touch at a narrow row's center can land on
+     *  the inline info button instead of the row itself. */
     protected fun clickTag(tag: String) {
         val node = compose.onNodeWithTag(tag)
-        if (tag != "settings:back") node.performScrollTo()
-        node.performClick()
+        runCatching { node.performScrollTo() }
+        node.performSemanticsAction(SemanticsActions.OnClick)
     }
 
     protected fun clickText(text: String) {
@@ -38,10 +40,12 @@ open class ComposeSettingsTest {
         compose.onNodeWithText("保存").performClick()
     }
 
-    /** Drags a [SettingsSlider] to a step index; the release commits the mapped value. */
-    protected fun setSlider(tag: String, index: Float) {
-        compose.onNodeWithTag("$tag:control").performScrollTo()
+    /** Opens a [SettingsSlider] row, sets the step in its dialog and saves the mapped value. */
+    protected fun setSlider(tag: String, index: Float, save: Boolean = true) {
+        clickTag(tag)
+        compose.onNodeWithTag("$tag:control")
             .performSemanticsAction(SemanticsActions.SetProgress) { it(index) }
+        compose.onNodeWithText(if (save) "保存" else "取消").performClick()
     }
 
     protected fun cancelInput() {

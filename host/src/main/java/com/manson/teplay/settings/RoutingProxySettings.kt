@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 package com.manson.teplay.settings
 
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import com.shilapi.xcertplay.host.R
 import com.shilapi.xcertplay.network.TeslaHttpMode
@@ -22,8 +20,8 @@ internal fun RoutingProxySettings(state: SettingsState, actions: SettingsActions
         R.string.settings_connection_mode,
         TeslaHttpMode.entries.map { settingsString(it.labelRes) },
         enabled,
+        icon = R.drawable.ic_cfg_route,
     )
-    SettingsDescription(R.string.settings_routing_proxy_description)
     if (config.mode == TeslaHttpMode.VPN) {
         SettingsToggle(
             state,
@@ -32,25 +30,36 @@ internal fun RoutingProxySettings(state: SettingsState, actions: SettingsActions
             R.string.settings_enable_vpn,
             R.string.settings_enable_vpn_description,
             enabled,
+            icon = R.drawable.ic_cfg_route,
         )
-        Text(state.runtime.teslaStatus, style = MaterialTheme.typography.bodyMedium)
+        SettingsStatus(state.runtime.teslaStatus)
         SettingsTextPreference(
             actions,
             TextSetting.TESLA_ADDRESS,
             R.string.settings_access_ip,
             config.vpnAddress,
             enabled,
+            icon = R.drawable.ic_cfg_route,
+            description = R.string.settings_vpn_description,
+            descriptionArgs = listOf(config.vpnAddress, state.httpPort),
         )
-        SettingsDescription(R.string.settings_vpn_description, config.vpnAddress, state.httpPort)
-        SettingsDescription(R.string.settings_vpn_ports_description)
-        SettingsButton(R.string.settings_retry_vpn, enabled) {
+        SettingsButton(
+            R.string.settings_retry_vpn,
+            enabled,
+            icon = R.drawable.ic_cfg_route,
+            description = R.string.settings_vpn_ports_description,
+        ) {
             actions.command(SettingsCommand.ENABLE_VPN)
         }
     } else {
-        SettingsButton(R.string.settings_request_root, enabled && !state.runtime.rootChecking) {
+        SettingsButton(
+            R.string.settings_request_root,
+            enabled && !state.runtime.rootChecking,
+            icon = R.drawable.ic_cfg_route,
+        ) {
             actions.command(SettingsCommand.REQUEST_ROOT)
         }
-        Text(state.runtime.rootStatus, style = MaterialTheme.typography.bodyMedium)
+        SettingsStatus(state.runtime.rootStatus)
         if (state.runtime.rootGranted) {
             SettingsToggle(
                 state,
@@ -59,8 +68,9 @@ internal fun RoutingProxySettings(state: SettingsState, actions: SettingsActions
                 R.string.settings_enable_root,
                 R.string.settings_enable_root_description,
                 enabled,
+                icon = R.drawable.ic_cfg_route,
             )
-            Text(state.runtime.teslaStatus, style = MaterialTheme.typography.bodyMedium)
+            SettingsStatus(state.runtime.teslaStatus)
             SettingsTextPreference(
                 actions,
                 TextSetting.HTTP_MAPPING,
@@ -69,6 +79,7 @@ internal fun RoutingProxySettings(state: SettingsState, actions: SettingsActions
                 enabled,
                 numeric = true,
                 displayValue = "${config.httpMappingPort} → ${state.httpPort}",
+                icon = R.drawable.ic_cfg_route,
             )
             SettingsTextPreference(
                 actions,
@@ -81,6 +92,7 @@ internal fun RoutingProxySettings(state: SettingsState, actions: SettingsActions
                     "${config.httpsMappingPort} → " +
                         if (state.checked(ToggleSetting.HTTPS)) state.httpsPort.toString()
                         else settingsString(R.string.settings_https_disabled),
+                icon = R.drawable.ic_cfg_route,
             )
             SettingsTextPreference(
                 actions,
@@ -88,14 +100,15 @@ internal fun RoutingProxySettings(state: SettingsState, actions: SettingsActions
                 R.string.settings_access_ip,
                 config.address,
                 enabled,
+                icon = R.drawable.ic_cfg_route,
+                description = R.string.settings_root_description,
             )
-            SettingsDescription(R.string.settings_root_description)
-            SettingsButton(R.string.settings_retry_root, enabled) {
+            SettingsButton(R.string.settings_retry_root, enabled, icon = R.drawable.ic_cfg_route) {
                 actions.command(SettingsCommand.RETRY_ROOT)
             }
         }
     }
-    SettingsButton(R.string.settings_open_hotspot) {
+    SettingsButton(R.string.settings_open_hotspot, icon = R.drawable.ic_cfg_wifi) {
         actions.command(SettingsCommand.HOTSPOT_SETTINGS)
     }
 }

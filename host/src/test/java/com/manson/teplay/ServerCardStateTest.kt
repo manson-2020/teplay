@@ -46,7 +46,7 @@ class ServerCardStateTest : ComposeSettingsTest() {
         val controller = Robolectric.buildActivity(TeplayActivity::class.java).setup()
         try {
             val activity = controller.get()
-            compose.onNodeWithTag("tab:carplay").assertIsSelected()
+            compose.onNodeWithTag("page:carplay").assertExists()
             ReflectionHelpers.callInstanceMethod<Unit>(activity, "openProjection")
             val launch = shadowOf(activity).nextStartedActivity
             assertEquals("carplay", launch.getStringExtra("return_page"))

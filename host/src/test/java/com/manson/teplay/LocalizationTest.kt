@@ -54,11 +54,11 @@ class LocalizationTest : ComposeSettingsTest() {
             listOf(
                 Triple(
                     "en-US",
-                    "Local mDNS hostname",
+                    "mDNS hostname",
                     "Enter a single-label .local hostname, such as teplay.local",
                 ),
-                Triple("zh-CN", "局域网 mDNS 域名", "请输入单级 .local 域名，例如 teplay.local"),
-                Triple("zh-TW", "區域網路 mDNS 主機名稱", "請輸入單一標籤的 .local 主機名稱，例如 teplay.local"),
+                Triple("zh-CN", "mDNS 域名", "请输入单级 .local 域名，例如 teplay.local"),
+                Triple("zh-TW", "mDNS 網域", "請輸入單一標籤的 .local 主機名稱，例如 teplay.local"),
             )) {
             val owner = localized(tag)
             assertEquals(title, owner.getString(R.string.settings_mdns_hostname))
@@ -115,13 +115,13 @@ class LocalizationTest : ComposeSettingsTest() {
         val controller = Robolectric.buildActivity(TeplayActivity::class.java).setup()
         try {
             val activity = controller.get()
-            compose.onNodeWithTag("tab:settings").performClick()
+            // Missing authentication resources may already open the settings page.
+            if (compose.onAllNodesWithTag("action:settings").fetchSemanticsNodes().isNotEmpty())
+                clickTag("action:settings")
             compose.waitForIdle()
-            // Initial authentication setup may open its category; return using its stable semantic
-            // ID.
             if (compose.onAllNodesWithTag("settings:back").fetchSemanticsNodes().isNotEmpty())
                 clickTag("settings:back")
-            compose.onNode(hasText(expectedTitle) and !hasTestTag("tab:settings")).assertExists()
+            compose.onNode(hasText(expectedTitle)).assertExists()
             clickTag("category:AUDIO")
             compose.onNodeWithText(audioTitle).assertExists()
             clickTag("choice:${ChoiceSetting.AUDIO_OUTPUT}")

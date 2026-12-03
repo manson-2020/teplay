@@ -8,18 +8,18 @@
         <item name="colorOnSecondary">#273425</item>
         <item name="colorSecondaryContainer">#3D4B3B</item>
         <item name="colorOnSecondaryContainer">#D7E8D1</item>
-        <item name="colorSurface">#11161A</item>
+        <item name="colorSurface">#15191A</item>
         <item name="colorOnSurface">#E2E8E3</item>
         <item name="colorSurfaceVariant">#414941</item>
         <item name="colorOnSurfaceVariant">#C1C9BE</item>
         <item name="colorOutline">#8B9488</item>
         <item name="colorOutlineVariant">#414941</item>
-        <item name="android:colorBackground">#11161A</item>
+        <item name="android:colorBackground">#15191A</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightNavigationBar">false</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
-        <item name="android:windowBackground">#11161A</item>
+        <item name="android:windowBackground">#15191A</item>
         <item name="android:windowActionModeOverlay">true</item>
     </style>
     <!-- The protocol host owns permissions, while the console remains visible behind its dialog. -->

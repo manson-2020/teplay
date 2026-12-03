@@ -9,29 +9,29 @@ import androidx.compose.ui.graphics.Color
 /**
  * teplay colour tokens.
  *
- * The palette follows the CarWithin receiver UI: a near-black blue canvas, translucent cool-grey
- * panels and iOS system accents. Everything in the host UI and the head-unit web page uses these
+ * The palette follows the CarWithin receiver UI: a dark neutral canvas, translucent cool-grey
+ * panels and a red accent. Everything in the host UI and the head-unit web page uses these
  * values so the phone and the car screen look like one product.
  */
 object TeplayPalette {
-    val Canvas = Color(0xFF05070B)
-    val Panel = Color(0xFF121824)
-    val PanelElevated = Color(0xFF1A2230)
-    val PanelSubtle = Color(0xFF0C1119)
-    val Divider = Color(0xFF232C3A)
+    val Canvas = Color(0xFF15191A)
+    val Panel = Color(0xFF1D2326)
+    val PanelElevated = Color(0xFF262D31)
+    val PanelSubtle = Color(0xFF181D1F)
+    val Divider = Color(0xFF2B3236)
 
     val TextPrimary = Color(0xFFF5F7FA)
     val TextSecondary = Color(0xFF9AA6B6)
     val TextTertiary = Color(0xFF697686)
 
-    val Accent = Color(0xFF0A84FF)
-    val AccentPressed = Color(0xFF0069D9)
+    val Accent = Color(0xFFE82227)
+    val AccentPressed = Color(0xFFB81B20)
     val Success = Color(0xFF30D158)
     val Warning = Color(0xFFFF9F0A)
     val Danger = Color(0xFFFF453A)
 
     val OnAccent = Color(0xFFFFFFFF)
-    val Scrim = Color(0xCC05070B)
+    val Scrim = Color(0xCC15191A)
 }
 
 @Composable
@@ -41,8 +41,8 @@ fun TeplaySettingsTheme(content: @Composable () -> Unit) {
             darkColorScheme(
                 primary = TeplayPalette.Accent,
                 onPrimary = TeplayPalette.OnAccent,
-                primaryContainer = Color(0xFF0B3B6F),
-                onPrimaryContainer = Color(0xFFD6E8FF),
+                primaryContainer = Color(0xFF4A1114),
+                onPrimaryContainer = Color(0xFFFFD9D7),
                 secondary = TeplayPalette.TextSecondary,
                 onSecondary = TeplayPalette.Canvas,
                 secondaryContainer = TeplayPalette.PanelElevated,

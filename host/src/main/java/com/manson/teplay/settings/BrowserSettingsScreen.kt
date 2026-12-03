@@ -16,11 +16,12 @@ import java.util.Date
 @Composable
 internal fun BrowserSettingsScreen(state: SettingsState, actions: SettingsActions) {
     var manage by remember { mutableStateOf(false) }
-    SettingsDescription(R.string.settings_browser_description)
     SettingsRow(
         settingsString(R.string.settings_devices),
         settingsString(R.string.settings_devices_description),
         "settings:devices",
+        icon = R.drawable.ic_cfg_devices,
+        info = settingsString(R.string.settings_browser_description),
     ) {
         manage = true
     }
@@ -30,8 +31,9 @@ internal fun BrowserSettingsScreen(state: SettingsState, actions: SettingsAction
         ChoiceSetting.OFFLINE,
         R.string.settings_offline,
         BrowserOfflinePolicy.entries.map { settingsString(it.labelRes) },
+        icon = R.drawable.ic_cfg_globe,
+        description = R.string.settings_offline_description,
     )
-    SettingsDescription(R.string.settings_offline_description)
     if (manage) BrowserDevicesDialog(state, actions) { manage = false }
 }
 

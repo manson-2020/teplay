@@ -48,9 +48,9 @@ class SettingsCategoryNavigationTest : ComposeSettingsTest() {
             compose.onNodeWithTag("choice:MICROPHONE").assertExists()
             compose.runOnIdle { activity.onBackPressedDispatcher.onBackPressed() }
             compose.onNodeWithTag("category:DISPLAY").assertExists()
-            compose.onNodeWithTag("tab:settings").assertIsSelected()
+            compose.onNodeWithTag("settings:page").assertExists()
             compose.runOnIdle { activity.onBackPressedDispatcher.onBackPressed() }
-            compose.onNodeWithTag("tab:carplay").assertIsSelected()
+            compose.onNodeWithTag("page:carplay").assertExists()
             assertNull(shadowOf(activity).nextStartedActivity)
         } finally {
             controller.pause().stop().destroy()
@@ -103,7 +103,7 @@ class SettingsCategoryNavigationTest : ComposeSettingsTest() {
                 compose.onNodeWithTag(tag).assertExists()
             }
             back()
-            compose.onNodeWithText("teplay").performScrollTo().assertExists()
+            compose.onNodeWithText("TEPLAY").performScrollTo().assertExists()
             assertNull(shadowOf(activity).nextStartedActivity)
         } finally {
             controller.pause().stop().destroy()
@@ -111,7 +111,7 @@ class SettingsCategoryNavigationTest : ComposeSettingsTest() {
     }
 
     @Test
-    fun secondaryPageSurvivesTabsRotationAndActivityRecreation() {
+    fun secondaryPageSurvivesRotationAndActivityRecreation() {
         val controller = Robolectric.buildActivity(TeplayActivity::class.java).setup()
         var activity = controller.get()
         try {
@@ -119,12 +119,8 @@ class SettingsCategoryNavigationTest : ComposeSettingsTest() {
             compose.onNodeWithTag("toggle:HEVC").performScrollTo()
             val offset = scrollY()
             assertTrue(offset > 0)
-            val host = activity.findViewById<android.view.ViewGroup>(android.R.id.content).getChildAt(0)
-            compose.onNodeWithTag("tab:carplay").performClick()
-            compose.onNodeWithTag("tab:settings").performClick()
 
             compose.onNodeWithTag("choice:APPEARANCE").assertExists()
-            assertSame(host, activity.findViewById<android.view.ViewGroup>(android.R.id.content).getChildAt(0))
             assertEquals(offset, scrollY())
             compose.runOnIdle {
                 activity.onConfigurationChanged(Configuration(activity.resources.configuration))
@@ -133,7 +129,7 @@ class SettingsCategoryNavigationTest : ComposeSettingsTest() {
             controller.recreate()
             activity = controller.get()
             compose.onNodeWithTag("choice:APPEARANCE").assertExists()
-            compose.onNodeWithTag("tab:settings").assertIsSelected()
+            compose.onNodeWithTag("settings:page").assertExists()
             assertEquals(offset, scrollY())
             back()
             compose.onNodeWithTag("category:AUTHENTICATION").assertExists()

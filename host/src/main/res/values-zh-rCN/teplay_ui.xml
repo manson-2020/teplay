@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="teplay_tagline">iPhone 通过这台安卓手机中转，在特斯拉车机浏览器里使用 CarPlay</string>
-    <string name="teplay_tab_carplay">CarPlay</string>
     <string name="teplay_tab_settings">设置</string>
 
     <string name="teplay_status_streaming">CarPlay 已连接</string>
@@ -10,15 +8,9 @@
     <string name="teplay_status_ready">服务已就绪</string>
     <string name="teplay_status_starting">正在启动服务…</string>
 
-    <string name="teplay_hint_streaming_viewer">iPhone 已连接 · 车机浏览器已接入</string>
-    <string name="teplay_hint_streaming">iPhone 已连接 · 等待车机浏览器打开地址</string>
-    <string name="teplay_hint_connecting">请在 iPhone 上确认 CarPlay 连接</string>
-    <string name="teplay_hint_auth">导入 identity.pk8 与 certificate.p7b 后即可连接</string>
-    <string name="teplay_hint_ready">在车机浏览器打开上方地址即可开始</string>
-    <string name="teplay_hint_starting">正在启动局域网服务…</string>
 
-    <string name="teplay_card_browser">车机浏览器</string>
-    <string name="teplay_card_browser_hint">在特斯拉车机浏览器中打开这个地址，无需安装 App、配对码或扫码。</string>
+    <string name="teplay_card_browser">浏览器</string>
+    <string name="teplay_card_browser_hint">在车机浏览器中打开这个地址即可，无需安装 App 或扫码。</string>
     <string name="teplay_open_here">在本机浏览器打开</string>
     <string name="teplay_other_addresses">其他地址</string>
     <string name="teplay_copy_address">复制地址</string>
@@ -30,15 +22,12 @@
     <string name="teplay_connect_wireless">无线连接</string>
     <string name="teplay_connect_usb">USB 连接</string>
     <string name="teplay_disconnect">断开 iPhone</string>
-    <string name="teplay_choose_phone">选择 iPhone</string>
-    <string name="teplay_wireless_hint">先通过蓝牙把 iPhone 与这台安卓设备配对一次，之后 CarPlay 会自动无线启动。</string>
+    <string name="teplay_wireless_hint">先用蓝牙与这台安卓配对一次，之后 CarPlay 会自动无线连接。</string>
     <string name="teplay_usb_hint">使用数据线连接，然后在 iPhone 上确认 CarPlay。</string>
-    <string name="teplay_card_phone_display">本机显示</string>
-    <string name="teplay_show_on_phone">在本机显示 CarPlay</string>
-    <string name="teplay_phone_display_hint">在车机浏览器显示的同时，把同一路 CarPlay 画面镜像到这台手机，便于调试。</string>
+    <string name="teplay_show_on_phone">本机显示 CarPlay</string>
     <string name="teplay_hotspot_missing">车机热点未开启。请开启热点，让车机能够访问这台手机。</string>
     <string name="teplay_open_hotspot">打开热点设置</string>
     <string name="teplay_import_authentication">导入认证资源</string>
     <string name="teplay_stop_service">停止服务</string>
-    <string name="teplay_audio_note">声音与麦克风默认由这台安卓手机处理，可在设置中改为浏览器接管。</string>
+    <string name="teplay_audio_note">声音与麦克风默认由本机处理，可在设置中交给浏览器。</string>
 </resources>

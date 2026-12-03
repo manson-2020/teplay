@@ -13,12 +13,16 @@ internal object SettingsNavigation {
             else emptyList()
 
     fun open(activity: TeplayActivity, category: String, compose: ComposeTestRule) {
-        compose.onNodeWithTag("tab:settings").performClick()
-        compose.waitForIdle()
-        if (compose.onAllNodesWithTag("settings:back").fetchSemanticsNodes().isNotEmpty()) {
-            compose.onNodeWithTag("settings:back").performClick()
-        }
         val selected = SettingsCategory.entries.single { activity.getString(it.title) == category }
+        // Settings open from the home gear; inside a category the index row is not composed.
+        if (compose.onAllNodesWithTag("action:settings").fetchSemanticsNodes().isNotEmpty()) {
+            compose.onNodeWithTag("action:settings").performClick()
+            compose.waitForIdle()
+        }
+        if (compose.onAllNodesWithTag("category:${selected.name}").fetchSemanticsNodes().isEmpty()) {
+            compose.onNodeWithTag("settings:back").performClick()
+            compose.waitForIdle()
+        }
         compose.onNodeWithTag("category:${selected.name}").performScrollTo().performClick()
     }
 }

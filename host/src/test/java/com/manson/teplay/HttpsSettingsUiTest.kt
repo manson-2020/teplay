@@ -175,7 +175,11 @@ class HttpsSettingsUiTest : ComposeSettingsTest() {
             compose.onNodeWithTag("text:HTTP_PORT").assertExists()
             compose.onNodeWithTag("text:HOSTNAME").assertExists()
             compose.onNodeWithTag("text:HTTPS_PORT").assertExists()
-            compose.onNodeWithText("Web 域名同时用于 HTTP 和 HTTPS", substring = true).assertExists()
+            // The listener explanation lives in the first group's info dialog.
+            compose.onAllNodes(hasContentDescription("说明"), useUnmergedTree = true)[0]
+                .performScrollTo().performClick()
+            compose.onNodeWithText("自定义 HTTPS 证书需覆盖此域名", substring = true).assertExists()
+            compose.onNodeWithText("关闭").performClick()
         } finally {
             RootAccess.authorize = original
             controller.pause().stop().destroy()

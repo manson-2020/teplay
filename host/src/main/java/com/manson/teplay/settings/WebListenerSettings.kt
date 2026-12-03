@@ -23,6 +23,7 @@ internal fun WebListenerSettings(state: SettingsState, actions: SettingsActions)
         state.httpPort.toString(),
         enabled,
         numeric = true,
+        icon = R.drawable.ic_cfg_globe,
     )
     SettingsTextPreference(
         actions,
@@ -31,6 +32,7 @@ internal fun WebListenerSettings(state: SettingsState, actions: SettingsActions)
         state.hostname,
         enabled,
         displayValue = state.hostname.ifEmpty { settingsString(R.string.settings_use_ip) },
+        icon = R.drawable.ic_cfg_globe,
     )
     SettingsTextPreference(
         actions,
@@ -38,9 +40,9 @@ internal fun WebListenerSettings(state: SettingsState, actions: SettingsActions)
         R.string.settings_mdns_hostname,
         state.mdnsHostname,
         enabled,
+        icon = R.drawable.ic_cfg_dns,
+        description = R.string.settings_mdns_description,
     )
-    SettingsDescription(R.string.settings_mdns_description)
-    SettingsDescription(R.string.settings_web_description)
     SettingsToggle(
         state,
         actions,
@@ -48,6 +50,7 @@ internal fun WebListenerSettings(state: SettingsState, actions: SettingsActions)
         R.string.settings_https,
         R.string.settings_https_description,
         enabled,
+        icon = R.drawable.ic_cfg_shield,
     )
     if (state.checked(ToggleSetting.HTTPS)) {
         SettingsTextPreference(
@@ -57,11 +60,30 @@ internal fun WebListenerSettings(state: SettingsState, actions: SettingsActions)
             state.httpsPort.toString(),
             enabled,
             numeric = true,
+            icon = R.drawable.ic_cfg_shield,
         )
-        Text(
-            settingsString(R.string.settings_certificate_type),
-            style = MaterialTheme.typography.titleMedium,
-        )
+        Row(
+            Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Text(
+                settingsString(R.string.settings_certificate_type),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            SettingsInfoButton(
+                settingsString(R.string.settings_certificate_type),
+                settingsString(
+                    when (state.certificateType) {
+                        WebListenSettings.CertificateType.BUNDLED_CA ->
+                            R.string.settings_bundled_ca_description
+                        WebListenSettings.CertificateType.EMUDHRA_CA ->
+                            R.string.settings_signing_ca_description
+                        else -> R.string.settings_certificate_description
+                    }
+                ),
+            )
+        }
         WebListenSettings.CertificateType.entries.filter {
             it != WebListenSettings.CertificateType.BUNDLED_CA || state.bundledCaAvailable
         }.forEach { type ->
@@ -83,9 +105,8 @@ internal fun WebListenerSettings(state: SettingsState, actions: SettingsActions)
             }
         }
         when (state.certificateType) {
-            WebListenSettings.CertificateType.DEFAULT -> Unit
-            WebListenSettings.CertificateType.BUNDLED_CA ->
-                SettingsDescription(R.string.settings_bundled_ca_description)
+            WebListenSettings.CertificateType.DEFAULT,
+            WebListenSettings.CertificateType.BUNDLED_CA -> Unit
             WebListenSettings.CertificateType.PEM ->
                 SettingsButton(R.string.settings_select_pem, enabled) {
                     actions.command(SettingsCommand.SELECT_PEM)
@@ -98,18 +119,19 @@ internal fun WebListenerSettings(state: SettingsState, actions: SettingsActions)
                 SettingsButton(R.string.settings_select_signing_ca, enabled) {
                     actions.command(SettingsCommand.SELECT_SIGNING_CA)
                 }
-                SettingsDescription(R.string.settings_signing_ca_description)
             }
         }
-        SettingsDescription(
-            when {
-                state.signingCa -> R.string.settings_certificate_signing_ca
-                state.bundledCertificate && state.bundledCaAvailable -> R.string.settings_certificate_bundled_ca
-                state.bundledCertificate -> R.string.settings_certificate_builtin
-                state.customCertificate -> R.string.settings_certificate_custom
-                else -> R.string.settings_certificate_default
-            }
+        SettingsStatus(
+            settingsString(
+                when {
+                    state.signingCa -> R.string.settings_certificate_signing_ca
+                    state.bundledCertificate && state.bundledCaAvailable ->
+                        R.string.settings_certificate_bundled_ca
+                    state.bundledCertificate -> R.string.settings_certificate_builtin
+                    state.customCertificate -> R.string.settings_certificate_custom
+                    else -> R.string.settings_certificate_default
+                }
+            )
         )
-        SettingsDescription(R.string.settings_certificate_description)
     }
 }

@@ -10,6 +10,18 @@ import com.shilapi.xcertplay.host.R
  */
 @Composable
 internal fun NetworkSettingsScreen(state: SettingsState, actions: SettingsActions) {
-    SettingsGroup(R.string.settings_web_listeners) { WebListenerSettings(state, actions) }
-    SettingsGroup(R.string.settings_routing_proxy) { RoutingProxySettings(state, actions) }
+    SettingsGroup(
+        R.string.settings_web_listeners,
+        icon = R.drawable.ic_cfg_globe,
+        description = R.string.settings_web_description,
+    ) {
+        WebListenerSettings(state, actions)
+    }
+    SettingsGroup(
+        R.string.settings_routing_proxy,
+        icon = R.drawable.ic_cfg_route,
+        description = R.string.settings_routing_proxy_description,
+    ) {
+        RoutingProxySettings(state, actions)
+    }
 }

@@ -20,19 +20,30 @@ internal fun AuthenticationSettingsScreen(state: SettingsState, actions: Setting
         ),
         color = if (ready) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.error,
     )
-    SettingsDescription(R.string.settings_auth_description)
-    SettingsButton(R.string.settings_import_apk, !state.runtime.importing) {
+    SettingsButton(
+        R.string.settings_import_apk,
+        !state.runtime.importing,
+        icon = R.drawable.ic_cfg_key,
+        description = R.string.settings_auth_description,
+    ) {
         actions.command(SettingsCommand.IMPORT_APK)
     }
-    SettingsButton(R.string.settings_import_files, !state.runtime.importing) { manualImport = true }
+    SettingsButton(
+        R.string.settings_import_files,
+        !state.runtime.importing,
+        icon = R.drawable.ic_cfg_key,
+        description = R.string.settings_auth_storage,
+    ) {
+        manualImport = true
+    }
     SettingsRow(
         settingsString(R.string.settings_upstream_download),
         settingsString(R.string.settings_upstream_download_description),
         "settings:download",
+        icon = R.drawable.ic_cfg_code,
     ) {
         actions.command(SettingsCommand.DOWNLOAD)
     }
-    SettingsDescription(R.string.settings_auth_storage)
     if (manualImport)
         SettingsConfirmation(
             R.string.settings_import_files_title,

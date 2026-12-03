@@ -3,14 +3,18 @@ package com.manson.teplay.settings
 
 import com.manson.teplay.ui.theme.TeplayTheme
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
@@ -26,11 +30,12 @@ internal fun SettingsRoute(
     actions: SettingsActions,
     dialogs: SettingsDialogHost,
     showDialogs: Boolean = true,
+    onExit: (() -> Unit)? = null,
     onScroll: (Int) -> Unit,
 ) {
     val state by model.state.collectAsStateWithLifecycle()
     TeplayTheme {
-        SettingsScreen(state, actions, model::open, model::scrollPosition) { category, offset ->
+        SettingsScreen(state, actions, model::open, model::scrollPosition, onExit) { category, offset ->
             model.rememberScroll(category, offset)
             onScroll(offset)
         }
@@ -45,6 +50,7 @@ internal fun SettingsScreen(
     actions: SettingsActions,
     onCategory: (SettingsCategory?) -> Unit,
     initialScroll: (SettingsCategory?) -> Int,
+    onExit: (() -> Unit)? = null,
     onScroll: (SettingsCategory?, Int) -> Unit,
 ) {
     Surface(Modifier.fillMaxSize()) {
@@ -60,7 +66,7 @@ internal fun SettingsScreen(
                 }
                 DisposableEffect(scroll) { onDispose { onScroll(category, scroll.value) } }
                 Column(Modifier.fillMaxSize()) {
-                    if (category != null)
+                    if (category != null) {
                         TopAppBar(
                             title = { Text(settingsString(category.title)) },
                             navigationIcon = {
@@ -76,31 +82,42 @@ internal fun SettingsScreen(
                             },
                             windowInsets = WindowInsets(0, 0, 0, 0),
                         )
+                    } else if (onExit != null) {
+                        TopAppBar(
+                            title = { Text(settingsString(R.string.settings_title)) },
+                            navigationIcon = {
+                                IconButton(
+                                    onClick = onExit,
+                                    modifier = Modifier.testTag("settings:exit"),
+                                ) {
+                                    Icon(
+                                        painterResource(R.drawable.ic_settings_back),
+                                        settingsString(R.string.settings_back),
+                                    )
+                                }
+                            },
+                            windowInsets = WindowInsets(0, 0, 0, 0),
+                        )
+                    }
                     Column(
                         Modifier.weight(1f)
                             .fillMaxWidth()
                             .testTag("settings:page")
                             .verticalScroll(scroll)
                             .padding(horizontal = gutter)
-                            .padding(top = 24.dp, bottom = 32.dp)
+                            .padding(
+                                top = if (category == null && onExit == null) 24.dp else 8.dp,
+                                bottom = 32.dp,
+                            )
                     ) {
                         if (category == null) {
-                            Text(
-                                settingsString(R.string.settings_title),
-                                style = MaterialTheme.typography.headlineSmall,
-                            )
-                            SettingsDescription(R.string.settings_index_summary)
-                            SettingsIndexScreen(state, actions, onCategory)
+                            if (onExit == null)
+                                Text(
+                                    settingsString(R.string.settings_title),
+                                    style = MaterialTheme.typography.headlineSmall,
+                                )
+                            SettingsIndexScreen(state, onCategory)
                         } else {
-                            SettingsDescription(
-                                when (category) {
-                                    SettingsCategory.DISPLAY -> R.string.settings_display_effect
-                                    SettingsCategory.AUDIO -> R.string.settings_audio_effect
-                                    SettingsCategory.CONNECTION,
-                                    SettingsCategory.VEHICLE -> R.string.settings_next_connection
-                                    else -> category.summary
-                                }
-                            )
                             when (category) {
                                 SettingsCategory.CONNECTION ->
                                     ConnectionSettingsScreen(state, actions)
@@ -124,61 +141,84 @@ internal fun SettingsScreen(
 @Composable
 private fun SettingsIndexScreen(
     state: SettingsState,
-    actions: SettingsActions,
     onCategory: (SettingsCategory?) -> Unit,
 ) {
-    Card(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
-        colors =
-            CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+    Surface(
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
     ) {
-        Column(Modifier.padding(20.dp)) {
+        Row(
+            Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             Text(
                 settingsString(R.string.settings_upstream_title),
-                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.weight(1f),
+                style = MaterialTheme.typography.titleMedium,
             )
-            SettingsDescription(R.string.settings_upstream_description)
             Text(
                 state.runtime.version,
-                style = MaterialTheme.typography.labelMedium,
+                style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(top = 8.dp),
             )
         }
     }
-    SettingsCategory.entries.forEach { category ->
-        Row(
-            Modifier.fillMaxWidth()
-                .testTag("category:${category.name}")
-                .clickable(role = Role.Button) { onCategory(category) }
-                .heightIn(min = 80.dp)
-                .padding(vertical = 16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(Modifier.weight(1f).padding(end = 16.dp)) {
-                Text(settingsString(category.title), style = MaterialTheme.typography.titleMedium)
+    Column(Modifier.padding(top = 12.dp)) {
+        SettingsCategory.entries.forEachIndexed { index, category ->
+            if (index > 0)
+                HorizontalDivider(
+                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
+                )
+            val authError =
+                category == SettingsCategory.AUTHENTICATION &&
+                    state.runtime.authenticationError != null
+            Row(
+                Modifier.fillMaxWidth()
+                    .testTag("category:${category.name}")
+                    .clickable(role = Role.Button) { onCategory(category) }
+                    .heightIn(min = 56.dp)
+                    .padding(vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                Icon(
+                    painterResource(category.icon),
+                    null,
+                    Modifier.size(22.dp),
+                    tint =
+                        if (authError) MaterialTheme.colorScheme.error
+                        else MaterialTheme.colorScheme.onSurfaceVariant,
+                )
                 Text(
-                    settingsString(
-                        if (
-                            category == SettingsCategory.AUTHENTICATION &&
-                                state.runtime.authenticationError != null
-                        )
-                            R.string.settings_auth_missing_summary
-                        else category.summary
-                    ),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    settingsString(category.title),
+                    modifier = Modifier.weight(1f),
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+                if (authError)
+                    Box(Modifier.size(7.dp).clip(CircleShape).background(MaterialTheme.colorScheme.error))
+                Icon(
+                    painterResource(R.drawable.ic_settings_chevron),
+                    null,
+                    Modifier.size(18.dp),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            Icon(
-                painterResource(R.drawable.ic_settings_chevron),
-                null,
-                Modifier.size(24.dp),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
         }
     }
 }
+
+private val SettingsCategory.icon: Int
+    get() = when (this) {
+        SettingsCategory.CONNECTION -> R.drawable.ic_cfg_phone
+        SettingsCategory.DISPLAY -> R.drawable.ic_cfg_display
+        SettingsCategory.AUDIO -> R.drawable.ic_cfg_volume
+        SettingsCategory.VEHICLE -> R.drawable.ic_cfg_car
+        SettingsCategory.BROWSER -> R.drawable.ic_cfg_devices
+        SettingsCategory.NETWORK -> R.drawable.ic_cfg_globe
+        SettingsCategory.AUTHENTICATION -> R.drawable.ic_cfg_key
+        SettingsCategory.HELP -> R.drawable.ic_cfg_help
+    }
 
 @Preview(name = "Settings", locale = "zh", widthDp = 360, heightDp = 800)
 @Preview(
@@ -190,7 +230,7 @@ private fun SettingsIndexScreen(
 )
 @Composable
 private fun SettingsIndexPreview() {
-    TeplayTheme { SettingsScreen(SettingsState(), previewActions, {}, { 0 }, { _, _ -> }) }
+    TeplayTheme { SettingsScreen(SettingsState(), previewActions, {}, { 0 }, onScroll = { _, _ -> }) }
 }
 
 @Preview(name = "Audio", locale = "zh", widthDp = 360, heightDp = 800)
@@ -206,7 +246,7 @@ private fun AudioSettingsPreview() {
             previewActions,
             {},
             { 0 },
-            { _, _ -> },
+            onScroll = { _, _ -> },
         )
     }
 }

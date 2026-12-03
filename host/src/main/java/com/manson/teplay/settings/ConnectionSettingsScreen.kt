@@ -15,13 +15,14 @@ import com.shilapi.xcertplay.orchestration.ManualHotspotValidation
 @Composable
 internal fun ConnectionSettingsScreen(state: SettingsState, actions: SettingsActions) {
     var credentials by remember { mutableStateOf(false) }
-    SettingsGroup(R.string.settings_auto_connection) {
+    SettingsGroup(R.string.settings_auto_connection, icon = R.drawable.ic_cfg_bolt) {
         SettingsToggle(
             state,
             actions,
             ToggleSetting.AUTO_CONNECT,
             R.string.settings_auto_connect,
             R.string.settings_auto_connect_description,
+            icon = R.drawable.ic_cfg_wifi,
         )
         SettingsToggle(
             state,
@@ -29,6 +30,7 @@ internal fun ConnectionSettingsScreen(state: SettingsState, actions: SettingsAct
             ToggleSetting.AUTO_START,
             R.string.settings_auto_start,
             R.string.settings_auto_start_description,
+            icon = R.drawable.ic_cfg_bolt,
         )
         SettingsToggle(
             state,
@@ -36,12 +38,19 @@ internal fun ConnectionSettingsScreen(state: SettingsState, actions: SettingsAct
             ToggleSetting.KEEP_SCREEN_ON,
             R.string.settings_keep_screen_on,
             R.string.settings_keep_screen_on_description,
+            icon = R.drawable.ic_cfg_display,
         )
-        SettingsRow(settingsString(R.string.settings_iphone), state.phoneName, "settings:phone") {
+        SettingsRow(
+            settingsString(R.string.settings_iphone),
+            state.phoneName,
+            "settings:phone",
+            icon = R.drawable.ic_cfg_phone,
+        ) {
             actions.command(SettingsCommand.SELECT_PHONE)
         }
     }
-    SettingsGroup(R.string.settings_wireless_connection) {
+    SettingsGroup(R.string.settings_wireless_connection, icon = R.drawable.ic_cfg_wifi) {
+        val hotspot = state.selected(ChoiceSetting.WIRELESS) == 1
         SettingsChoice(
             state,
             actions,
@@ -51,15 +60,23 @@ internal fun ConnectionSettingsScreen(state: SettingsState, actions: SettingsAct
                 settingsString(R.string.settings_wifi_direct),
                 settingsString(R.string.settings_hotspot),
             ),
+            icon = R.drawable.ic_cfg_wifi,
+            description =
+                if (hotspot) R.string.settings_hotspot_description
+                else R.string.settings_wifi_direct_description,
         ) { index ->
             if (index == 1 && ManualHotspotValidation.validate(state.ssid, state.password) != null)
                 credentials = true
             else actions.choice(ChoiceSetting.WIRELESS, index)
         }
-        if (state.selected(ChoiceSetting.WIRELESS) == 0)
-            SettingsDescription(R.string.settings_wifi_direct_description)
-        else {
-            SettingsTextPreference(actions, TextSetting.SSID, R.string.settings_ssid, state.ssid)
+        if (hotspot) {
+            SettingsTextPreference(
+                actions,
+                TextSetting.SSID,
+                R.string.settings_ssid,
+                state.ssid,
+                icon = R.drawable.ic_cfg_wifi,
+            )
             SettingsTextPreference(
                 actions,
                 TextSetting.PASSWORD,
@@ -69,8 +86,8 @@ internal fun ConnectionSettingsScreen(state: SettingsState, actions: SettingsAct
                 displayValue =
                     if (state.password.isEmpty()) settingsString(R.string.settings_not_set)
                     else "••••••••",
+                icon = R.drawable.ic_cfg_shield,
             )
-            SettingsDescription(R.string.settings_hotspot_description)
             SettingsButton(R.string.settings_open_hotspot) {
                 actions.command(SettingsCommand.HOTSPOT_SETTINGS)
             }

@@ -28,7 +28,11 @@ internal fun VehicleSettingsScreen(state: SettingsState, actions: SettingsAction
                         ?.asImageBitmap()
                 }
         }
-    SettingsGroup(R.string.settings_oem) {
+    SettingsGroup(
+        R.string.settings_oem,
+        icon = R.drawable.ic_cfg_car,
+        description = R.string.settings_oem_description,
+    ) {
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             icon?.let {
                 Image(it, settingsString(R.string.settings_icon_preview), Modifier.size(72.dp))
@@ -41,23 +45,26 @@ internal fun VehicleSettingsScreen(state: SettingsState, actions: SettingsAction
                 )
             }
         }
-        SettingsDescription(R.string.settings_oem_description)
         SettingsTextPreference(
             actions,
             TextSetting.OEM_NAME,
             R.string.settings_oem_name,
             state.manufacturer,
+            icon = R.drawable.ic_cfg_car,
         )
-        SettingsButton(R.string.settings_select_icon) {
+        SettingsButton(
+            R.string.settings_select_icon,
+            icon = R.drawable.ic_cfg_car,
+            description = R.string.settings_icon_description,
+        ) {
             actions.command(SettingsCommand.SELECT_ICON)
         }
-        SettingsDescription(R.string.settings_icon_description)
         SettingsButton(R.string.settings_reset_icon, enabled = state.iconPath != null) {
             actions.resetBranding(false)
         }
         SettingsButton(R.string.settings_reset_branding) { reset = true }
     }
-    SettingsGroup(R.string.settings_location) {
+    SettingsGroup(R.string.settings_location, icon = R.drawable.ic_cfg_pin) {
         SettingsChoice(
             state,
             actions,
@@ -67,8 +74,9 @@ internal fun VehicleSettingsScreen(state: SettingsState, actions: SettingsAction
                 settingsString(R.string.settings_location_iphone),
                 settingsString(R.string.settings_location_android),
             ),
+            icon = R.drawable.ic_cfg_pin,
+            description = R.string.settings_location_description,
         )
-        SettingsDescription(R.string.settings_location_description)
     }
     if (reset)
         SettingsConfirmation(

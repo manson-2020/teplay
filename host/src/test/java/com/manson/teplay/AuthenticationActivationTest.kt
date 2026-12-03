@@ -48,8 +48,9 @@ class AuthenticationActivationTest : ComposeSettingsTest() {
         assertNotNull(shadowOf(activity).nextStartedService)
         assertFalse(CarPlayBackgroundSession.hasSession())
         // Missing resources open the authentication page, not a dead console.
-        compose.onNodeWithTag("tab:settings").assertIsSelected()
-        compose.onNodeWithTag("tab:carplay").performClick()
+        compose.onNodeWithTag("settings:page").assertExists()
+        clickTag("settings:back")
+        clickTag("settings:exit")
         compose.onNodeWithTag("action:connect-wireless").assertIsNotEnabled()
         compose.onNodeWithTag("action:connect-usb").assertIsNotEnabled()
         WebSession.start(app)
