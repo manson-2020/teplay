@@ -31,12 +31,15 @@ internal object LanAddresses {
         val hostname: String = "",
         val port: Int = WebListenSettings.DEFAULT_HTTP_PORT,
         val teslaMode: TeslaHttpMode = TeslaHttpMode.ROOT,
+        val secure: Boolean = false,
     ) {
+        private val scheme get() = if (secure) "https" else "http"
+
         val url
-            get() = "http://${hostname.ifEmpty { address }}:$port"
+            get() = "$scheme://${hostname.ifEmpty { address }}:$port"
 
         val ipUrl
-            get() = "http://$address:$port"
+            get() = "$scheme://$address:$port"
 
         fun description(context: Context) =
             "${context.getString(kind.labelRes)} · $interfaceName" +
@@ -83,6 +86,19 @@ internal object LanAddresses {
                     .thenBy { it.interfaceName }
                     .thenBy { it.address }
             )
+
+    /** Switch published entries to the running HTTPS listener; Tesla entries use its mapped port. */
+    fun withHttps(
+        entries: List<Entry>,
+        port: Int,
+        mappedPort: Int? = null,
+    ): List<Entry> =
+        entries.map { entry ->
+            entry.copy(
+                secure = true,
+                port = if (entry.kind == Kind.TESLA_HTTP && mappedPort != null) mappedPort else port,
+            )
+        }
 
     fun isDiscoverable(address: Inet4Address): Boolean =
         address.isSiteLocalAddress || TeslaHttpConfig.isSharedAddress(address.hostAddress ?: "")

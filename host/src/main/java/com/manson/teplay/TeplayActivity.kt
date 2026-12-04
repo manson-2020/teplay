@@ -85,6 +85,7 @@ class TeplayActivity : AppCompatActivity() {
     private var awaitingTeslaVpnConsent = false
     private var setupError: String? = null
     private var pendingWireless = false
+    private var pendingBluetoothCheck: Boolean? = null
     private var initialLaunch = true
     private var notificationTransport = true
     private var exportInProgress = false
@@ -114,8 +115,13 @@ class TeplayActivity : AppCompatActivity() {
     }
 
     private val bluetoothPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted) choosePhone()
-        else permissionHelp(getString(UiR.string.ui_nearby_devices), getString(UiR.string.ui_allow_access_to_nearby_devices_to_connect_to_a))
+        val retryWireless = pendingBluetoothCheck
+        pendingBluetoothCheck = null
+        if (!granted) {
+            permissionHelp(getString(UiR.string.ui_nearby_devices), getString(UiR.string.ui_allow_access_to_nearby_devices_to_connect_to_a))
+            return@registerForActivityResult
+        }
+        if (retryWireless != null) connect(retryWireless) else choosePhone()
     }
 
     private val export = registerForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri ->
@@ -604,6 +610,19 @@ class TeplayActivity : AppCompatActivity() {
         )
     }
 
+    private fun bluetoothOffDialog() {
+        dialogs.message(
+            getString(UiR.string.ui_turn_on_bluetooth),
+            getString(UiR.string.ui_turn_on_bluetooth_on_this_android_device_and_pair),
+            listOf(
+                TeplayDialogs.Action(getString(UiR.string.ui_open_bluetooth_settings)) {
+                    openSystem(Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
+                },
+                TeplayDialogs.Action(getString(UiR.string.ui_connect)) { connect(true) },
+            ),
+        )
+    }
+
     private fun openCarWifiSettings() {
         val hotspot = Intent("com.android.settings.WIFI_TETHER_SETTINGS")
         val target = packageManager.resolveActivity(hotspot, 0)?.activityInfo?.packageName
@@ -674,6 +693,17 @@ class TeplayActivity : AppCompatActivity() {
         refreshAuthentication()
         if (setupError != null) { toast(setupError!!); return }
         if (wireless && carHotspotOff()) { carHotspotOffDialog(); return }
+        if (wireless) {
+            when (TeplayBluetooth.isEnabled(this)) {
+                false -> { bluetoothOffDialog(); return }
+                null -> {
+                    pendingBluetoothCheck = wireless
+                    bluetoothPermission.launch(Manifest.permission.BLUETOOTH_CONNECT)
+                    return
+                }
+                true -> Unit
+            }
+        }
         if (wireless && TeplayPreferences.phoneAddress(this) == null) {
             pendingWireless = true; choosePhone(); return
         }

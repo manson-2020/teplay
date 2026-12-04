@@ -1010,13 +1010,21 @@ internal object WebSession {
 
     fun addresses(context: Context): List<LanAddresses.Entry> {
         val status = TeslaHttpCompatibility.status
-        return LanAddresses.discover(
-            context,
-            status.address,
-            WebListenSettings.hostname(context),
-            httpPort,
-            status.httpMappingPort,
-            status.mode,
+        val entries =
+            LanAddresses.discover(
+                context,
+                status.address,
+                WebListenSettings.hostname(context),
+                httpPort,
+                status.httpMappingPort,
+                status.mode,
+            )
+        // Only advertise HTTPS once its listener is actually up; otherwise the URL would fail.
+        if (!WebListenSettings.httpsEnabled(context) || secureServer == null) return entries
+        return LanAddresses.withHttps(
+            entries,
+            httpsPort,
+            status.httpsMappingPort.takeIf { status.address != null },
         )
     }
 

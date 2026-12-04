@@ -8,6 +8,20 @@ import android.content.Context
 import android.provider.Settings
 
 internal object TeplayBluetooth {
+    /**
+     * Bluetooth state for the wireless CarPlay preflight. Null means Android 12+ has not granted
+     * BLUETOOTH_CONNECT yet, so the caller should request it and retry instead of starting a session
+     * that will fail with "Bluetooth is not enabled" inside the controller.
+     */
+    fun isEnabled(context: Context): Boolean? {
+        if (Build.VERSION.SDK_INT >= 31 &&
+            context.checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED
+        ) return null
+        val adapter = runCatching { context.getSystemService(BluetoothManager::class.java)?.adapter }.getOrNull()
+            ?: return false
+        return runCatching { adapter.isEnabled }.getOrDefault(false)
+    }
+
     fun localAddress(context: Context): String? {
         // LOCAL_MAC_ADDRESS is privileged. Ordinary installations skip this API and use the
         // existing optional setting fallback; never request a permission they cannot be granted.

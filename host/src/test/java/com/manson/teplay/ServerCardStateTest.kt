@@ -1,5 +1,7 @@
 package com.manson.teplay
 
+import android.bluetooth.BluetoothAdapter
+import android.bluetooth.BluetoothManager
 import androidx.compose.ui.test.*
 import com.shilapi.xcertplay.web.WebSession
 import org.junit.*
@@ -103,6 +105,9 @@ class ServerCardStateTest : ComposeSettingsTest() {
             compose.onNodeWithTag("action:disconnect").assertDoesNotExist()
             TeplayPreferences.savePhone(activity, "00:11:22:33:44:55", "测试 iPhone")
             AirPlayPersistence.saveWirelessHotspotMode(activity, com.shilapi.xcertplay.orchestration.WirelessHotspotMode.WIFI_P2P)
+            // The wireless preflight now checks adapter state before starting a projection.
+            shadowOf(activity.getSystemService(BluetoothManager::class.java).adapter)
+                .setState(BluetoothAdapter.STATE_ON)
             refresh()
             compose.onNodeWithTag("action:connect-wireless").assertIsEnabled().performScrollTo().performClick()
             assertEquals(CarPlayHostActivity::class.java.name, shadowOf(activity).nextStartedActivity.component!!.className)

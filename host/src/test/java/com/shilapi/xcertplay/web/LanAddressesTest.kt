@@ -35,6 +35,28 @@ class LanAddressesTest {
     }
 
     @Test
+    fun httpsEntriesUseTheSecureSchemeAndTheRightPorts() {
+        val shared = LanAddresses.sharedEntry("100.96.0.1", "car.example.com", 80)
+        val lan = Entry("wlan0", "192.168.1.5", Kind.WIFI, port = 8080)
+        val secure = LanAddresses.withHttps(listOf(shared, lan), 8443, 443)
+        assertEquals("https://car.example.com:443", secure[0].url)
+        assertEquals("https://100.96.0.1:443", secure[0].ipUrl)
+        assertEquals("https://192.168.1.5:8443", secure[1].url)
+        assertEquals("https://192.168.1.5:8443", secure[1].ipUrl)
+        // The original entries stay on HTTP so the HTTP path remains available.
+        assertEquals("http://car.example.com:80", shared.url)
+        assertEquals("http://192.168.1.5:8080", lan.url)
+    }
+
+    @Test
+    fun httpsEntriesWithoutMappingUseTheListenerPort() {
+        val shared = LanAddresses.sharedEntry("6.6.6.6", "car.example.com", 80)
+        val secure = LanAddresses.withHttps(listOf(shared), 8443)
+        assertEquals("https://car.example.com:8443", secure.single().url)
+        assertEquals("https://6.6.6.6:8443", secure.single().ipUrl)
+    }
+
+    @Test
     fun sharedAddressesAreShownWithoutAdvertisingArbitraryPublicAddresses() {
         fun ip(value: String) = java.net.InetAddress.getByName(value) as java.net.Inet4Address
         assertTrue(LanAddresses.isDiscoverable(ip("100.96.0.1")))
