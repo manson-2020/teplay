@@ -6,7 +6,7 @@ Teplay 的源码和默认开源安装包不包含 CarPlay 认证资源。未配�
 
 ## 从 DiPlay 官网 APK 导入
 
-1. 打开 Teplay **设置 → CarPlay 认证资源 → DiPlay 官网下载**，或直接访问 [DiPlay 官网](https://shihabal3amri.github.io/DiPlay/)。
+1. 访问 [DiPlay 官网](https://shihabal3amri.github.io/DiPlay/) 下载兼容的 APK。
 2. 下载官网提供的 DiPlay APK，无需安装 DiPlay。
 3. 返回 Teplay，选择“从 DiPlay APK 导入”，在系统文件选择器中选择下载的 APK。也可以在文件管理器中将 APK 分享给 Teplay，并点击“导入”。
 4. 出现“认证资源已导入并通过校验”后，返回 iPhone 页面连接设备。
@@ -28,4 +28,4 @@ Teplay 的源码和默认开源安装包不包含 CarPlay 认证资源。未配�
 - 导入状态由 ViewModel 保留，旋转或重建设置页面不会重新执行导入。卸载 Teplay 或清除其应用数据会删除导入的资源，需要重新导入。
 - 不将用户资源提交到 Git，也不复制到公开 APK。原有显式本地构建配置仅用于开发者自己的构建，参见 README。
 
-如果提示无法读取文件，请重新选择可访问的本地文件，并确认系统文件管理器已启用；若提示 APK 不含资源，请重新从官网下载兼容版本。可用两份原始资源的手动导入方式处理不兼容的 APK 布局。
+如果提示无法读取文件，请重新选择可访问的本地文件，并确认系统文件管理器已启用；若提示 APK 不含资源，请重新从 DiPlay 官网下载兼容版本。可用两份原始资源的手动导入方式处理不兼容的 APK 布局。

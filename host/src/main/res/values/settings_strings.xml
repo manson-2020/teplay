@@ -186,8 +186,6 @@
     <string name="settings_auth_description">The open-source APK has no authentication resources. Import your two files or the official DiPlay APK to enable CarPlay.</string>
     <string name="settings_import_apk">Import from DiPlay APK</string>
     <string name="settings_import_files">Choose authentication files</string>
-    <string name="settings_upstream_download">Official download</string>
-    <string name="settings_upstream_download_description">Download the APK, then return to import it or share it with Teplay</string>
     <string name="settings_auth_storage">Only authentication resources are stored privately on this device, never uploaded; uninstalling removes them.</string>
     <string name="settings_import_files_title">Choose two matching files</string>
     <string name="settings_import_files_message">First select identity.pk8 (PKCS#8 private key), then certificate.p7b (P-256 certificate). Both must belong to the same identity. Canceling or failed validation preserves existing resources.</string>

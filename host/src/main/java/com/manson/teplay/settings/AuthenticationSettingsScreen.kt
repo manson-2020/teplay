@@ -36,14 +36,6 @@ internal fun AuthenticationSettingsScreen(state: SettingsState, actions: Setting
     ) {
         manualImport = true
     }
-    SettingsRow(
-        settingsString(R.string.settings_upstream_download),
-        settingsString(R.string.settings_upstream_download_description),
-        "settings:download",
-        icon = R.drawable.ic_cfg_code,
-    ) {
-        actions.command(SettingsCommand.DOWNLOAD)
-    }
     if (manualImport)
         SettingsConfirmation(
             R.string.settings_import_files_title,

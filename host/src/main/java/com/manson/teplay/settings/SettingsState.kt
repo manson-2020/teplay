@@ -88,7 +88,6 @@ internal enum class SettingsCommand {
     EXPORT_REPORT,
     UPSTREAM_PROJECT,
     SOURCE,
-    DOWNLOAD,
 }
 
 /** Immutable preferences and live service status. Credentials never enter SavedStateHandle. */

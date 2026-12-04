@@ -516,7 +516,7 @@ class TeplayActivity : AppCompatActivity() {
             SettingsCommand.WIRELESS_HELP -> wirelessHelp()
             SettingsCommand.EXPORT_REPORT -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) exportDiagnostics() else chooseReportDestination()
             SettingsCommand.SOURCE -> openSystem(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/manson/teplay")))
-            SettingsCommand.UPSTREAM_PROJECT, SettingsCommand.DOWNLOAD -> Unit
+            SettingsCommand.UPSTREAM_PROJECT -> Unit
         }
     }
 

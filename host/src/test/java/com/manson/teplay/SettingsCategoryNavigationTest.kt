@@ -96,12 +96,14 @@ class SettingsCategoryNavigationTest : ComposeSettingsTest() {
                     "浏览器设备" to "settings:devices",
                     "网络与访问" to "text:HTTP_PORT",
                     "网络与访问" to "choice:TESLA_MODE",
-                    "CarPlay 认证资源" to "settings:download",
                     "帮助与关于" to "settings:source",
                 )) {
                 SettingsNavigation.open(activity, category, compose)
                 compose.onNodeWithTag(tag).assertExists()
             }
+            SettingsNavigation.open(activity, "CarPlay 认证资源", compose)
+            compose.onNodeWithText("从 DiPlay APK 导入").assertExists()
+            compose.onNodeWithText("官网下载").assertDoesNotExist()
             back()
             compose.onNodeWithText("TEPLAY").performScrollTo().assertExists()
             assertNull(shadowOf(activity).nextStartedActivity)

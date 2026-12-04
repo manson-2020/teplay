@@ -186,8 +186,6 @@
     <string name="settings_auth_description">開源安裝包不含認證資源；匯入現有檔案或 DiPlay APK 即可啟用 CarPlay。</string>
     <string name="settings_import_apk">從 DiPlay APK 匯入</string>
     <string name="settings_import_files">手動選擇認證資源</string>
-    <string name="settings_upstream_download">官網下載</string>
-    <string name="settings_upstream_download_description">下載 APK 後返回匯入，或分享給 Teplay</string>
     <string name="settings_auth_storage">僅提取認證資源並私密儲存在本機，不上傳；解除安裝即刪除。</string>
     <string name="settings_import_files_title">選擇兩份匹配的資源</string>
     <string name="settings_import_files_message">先選擇 identity.pk8（PKCS#8 私密金鑰），再選擇 certificate.p7b（P-256 憑證）。兩份檔案必須來自同一套資源；取消或校驗失敗不會替換原有資源。</string>
